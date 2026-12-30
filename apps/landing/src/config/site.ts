@@ -33,3 +33,14 @@ export const appGateways = {
     preparedPath: "/open/courier/",
   },
 } as const;
+
+// POG_LEGAL_IDENTITY_20261230_R1 — verified RCS and Guichet public register.
+export const publisher = {
+  name: "Purple Orchid Group S.à r.l.",
+  register: "RCS Luxembourg B315464",
+  businessPermit: "10202578 / 0",
+  registeredOffice: "14, rue de la Fonderie, L-1531 Luxembourg",
+  capital: "12 000 EUR",
+  manager: "Raoul FANKEM",
+  website: "https://www.purpleorchidgroup.com",
+} as const;
