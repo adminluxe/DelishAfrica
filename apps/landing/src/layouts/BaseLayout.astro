@@ -3,7 +3,7 @@ import "../styles/global.css";
 import TopNav from "../components/TopNav.astro";
 import BrandMark from "../components/BrandMark.astro";
 import WaterLayer from "../components/WaterLayer.astro";
-import { site, release } from "../config/site";
+import { site, release, publisher } from "../config/site";
 interface Props {
   title?: string;
   description?: string;
@@ -34,6 +34,7 @@ const organizationSchema = {
   url: site.url,
   logo: `${site.url}/media/brand/delishafrica-mark-gold-512.webp`,
   email: site.supportEmail,
+  parentOrganization: { "@type": "Organization", name: publisher.name, url: publisher.website },
 };
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -209,7 +210,9 @@ const websiteSchema = {
     <div class="footer-meta"><span>{release.production ? "AFRICAN FOOD, FORWARD" : "C6 · PRODUCTION CANDIDATE PREVIEW"}</span><span>{lang === "en" ? "EN · FR" : "FR · EN"}</span><span>© 2026 DelishAfrica®</span></div>
     <div class="footer-powered">
       <span class="footer-powered-kicker">{lang === "en" ? "A PURPLE ORCHID GROUP EXPERIENCE" : "UNE EXPÉRIENCE PURPLE ORCHID GROUP"}</span>
-      <strong>{lang === "en" ? "Premium digital house" : "Maison numérique premium"}</strong>
+      <strong>{publisher.name}</strong>
+      <p>{publisher.register} · {lang === "en" ? "Business permit" : "Autorisation d’établissement"} {publisher.businessPermit}</p>
+      <p>{publisher.registeredOffice}</p>
     </div>
   </footer>
 </body>
