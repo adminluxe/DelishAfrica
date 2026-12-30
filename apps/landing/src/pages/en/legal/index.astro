@@ -1,8 +1,13 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { site } from "../../../config/site";
+import { site, publisher } from "../../../config/site";
 ---
 <BaseLayout lang="en" title="Legal notice — DelishAfrica®" description="Legal notice and publisher information for the DelishAfrica public landing." alternatePath="/legal/">
-  <section class="page-hero shell compact-hero"><p class="eyebrow">LEGAL INFORMATION</p><h1>Legal notice</h1><p class="hero-lead">DelishAfrica® is an initiative of the Purple Orchid Group project.</p></section>
-  <section class="section shell policy-grid"><article><h2>Transitional publisher</h2><p>Pending formal incorporation of the planned Luxembourg Purple Orchid Group entity, the transitional publisher is Raoul FANKEM, founder of the project.</p></article><article><h2>Project office</h2><p>14 Rue de la Fonderie, L-1531 Luxembourg.</p></article><article><h2>Contact</h2><p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p></article><article><h2>Intellectual property</h2><p>Original trademarks, texts, interfaces and creations presented on this landing are protected subject to applicable third-party rights.</p></article></section>
+  <section class="page-hero shell compact-hero"><p class="eyebrow">LEGAL INFORMATION</p><h1>Legal notice</h1><p class="hero-lead">DelishAfrica® is a brand of {publisher.name}.</p></section>
+  <section class="section shell policy-grid">
+    <article><h2>Publisher</h2><p>{publisher.name} — a Luxembourg private limited liability company.</p><p>{publisher.register}.</p><p>Share capital: {publisher.capital}.</p><p>Sole manager: {publisher.manager}.</p></article>
+    <article><h2>Registered office and business permit</h2><p>{publisher.registeredOffice}.</p><p>Business permit: {publisher.businessPermit} — commercial activities and services.</p></article>
+    <article><h2>Contact</h2><p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p><p><a href={publisher.website}>Purple Orchid Group</a></p></article>
+    <article><h2>Intellectual property</h2><p>Original trademarks, texts, interfaces and creations presented on this landing are protected subject to applicable third-party rights.</p></article>
+  </section>
 </BaseLayout>
