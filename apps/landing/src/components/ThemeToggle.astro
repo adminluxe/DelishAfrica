@@ -1,22 +1,10 @@
 ---
-interface Props { lang?: "fr" | "en"; compact?: boolean }
-const { lang = "fr", compact = false } = Astro.props;
-const label = lang === "en" ? "Switch day or night appearance" : "Basculer l’apparence jour ou nuit";
-const dayTitle = lang === "en" ? "Switch to day mode" : "Passer en mode jour";
-const nightTitle = lang === "en" ? "Switch to night mode" : "Passer en mode nuit";
+interface Props { lang?: "fr" | "en" }
+const { lang = "fr" } = Astro.props;
+const label = lang === "en" ? "Night mode (this page)" : "Mode nuit (cette page)";
 ---
-<button
-  class:list={["theme-toggle", compact && "theme-toggle-compact"]}
-  type="button"
-  data-theme-toggle
-  data-active-theme="day"
-  data-day-title={dayTitle}
-  data-night-title={nightTitle}
-  aria-pressed="false"
-  aria-label={label}
-  title={label}
->
+<label class="theme-toggle" title={label}>
+  <input class="sr-only" type="checkbox" data-theme-toggle aria-label={label}/>
   <span class="theme-toggle-icon theme-toggle-day" aria-hidden="true">☀</span>
   <span class="theme-toggle-icon theme-toggle-night" aria-hidden="true">☾</span>
-  <span class="sr-only">{lang === "en" ? "Day / night" : "Jour / nuit"}</span>
-</button>
+</label>

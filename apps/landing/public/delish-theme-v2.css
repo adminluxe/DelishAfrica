@@ -10,7 +10,7 @@
   --da-night-soft:#e8dfd0;
 }
 
-html[data-theme="day"]{
+html:not(:has(input[data-theme-toggle]:checked)){
   color-scheme:light;
   --ink:#f4f0e7;
   --ink-soft:#fffaf0;
@@ -22,7 +22,7 @@ html[data-theme="day"]{
   --surface:rgba(255,255,255,.72);
   --shadow:0 24px 80px rgba(20,54,45,.15);
 }
-html[data-theme="night"]{
+html:has(input[data-theme-toggle]:checked){
   color-scheme:dark;
   --ink:#07110f;
   --ink-soft:#0b1714;
@@ -35,14 +35,14 @@ html[data-theme="night"]{
   --shadow:0 30px 100px rgba(0,0,0,.46);
 }
 
-html[data-theme="day"] body{
+html:not(:has(input[data-theme-toggle]:checked)) body{
   color:var(--paper);
   background:
     radial-gradient(circle at 82% 8%,rgba(86,156,134,.12),transparent 28%),
     radial-gradient(circle at 4% 28%,rgba(220,151,83,.11),transparent 24%),
     var(--ink);
 }
-html[data-theme="night"] body{
+html:has(input[data-theme-toggle]:checked) body{
   color:var(--paper);
   background:
     radial-gradient(circle at 82% 8%,rgba(86,156,134,.11),transparent 28%),
@@ -50,36 +50,36 @@ html[data-theme="night"] body{
     var(--ink);
 }
 
-html[data-theme] p{color:var(--paper-soft)}
-html[data-theme="day"] .eyebrow{color:#8a5a00}
-html[data-theme="night"] .eyebrow{color:#ffd985}
+html p{color:var(--paper-soft)}
+html:not(:has(input[data-theme-toggle]:checked)) .eyebrow{color:#8a5a00}
+html:has(input[data-theme-toggle]:checked) .eyebrow{color:#ffd985}
 
 /* Navigation stays readable in either mode. */
-html[data-theme="day"] .nav-bar{
+html:not(:has(input[data-theme-toggle]:checked)) .nav-bar{
   color:#14251e;
   border-color:rgba(17,67,55,.16)!important;
   background:rgba(255,251,243,.94)!important;
   box-shadow:0 16px 52px rgba(30,60,50,.13),0 1px 0 rgba(255,255,255,.8) inset!important;
 }
-html[data-theme="day"] .desktop-nav>a:not(.nav-cta),
-html[data-theme="day"] .mobile-nav-panel>a{
+html:not(:has(input[data-theme-toggle]:checked)) .desktop-nav>a:not(.nav-cta),
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel>a{
   color:#31473e!important;
 }
-html[data-theme="day"] .desktop-nav>a:not(.nav-cta):hover,
-html[data-theme="day"] .mobile-nav-panel>a:hover{
+html:not(:has(input[data-theme-toggle]:checked)) .desktop-nav>a:not(.nav-cta):hover,
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel>a:hover{
   color:#0d2018!important;
 }
-html[data-theme="day"] .mobile-nav-panel{
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel{
   color:#14251e;
   border-color:rgba(17,67,55,.17)!important;
   background:rgba(255,251,243,.98)!important;
 }
-html[data-theme="night"] .desktop-nav>a:not(.nav-cta){color:#ece3d6!important}
-html[data-theme="night"] .mobile-nav-panel{background:rgba(8,18,15,.97)!important}
-html[data-theme="night"] .mobile-nav-panel>a{color:#f2eadf!important}
+html:has(input[data-theme-toggle]:checked) .desktop-nav>a:not(.nav-cta){color:#ece3d6!important}
+html:has(input[data-theme-toggle]:checked) .mobile-nav-panel{background:rgba(8,18,15,.97)!important}
+html:has(input[data-theme-toggle]:checked) .mobile-nav-panel>a{color:#f2eadf!important}
 
 /* The hero remains a dark, cinematic contrast island in DAY mode. */
-html[data-theme="day"] .c3-hero{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero{
   --paper:#fffdf6;
   --paper-soft:#f1eee5;
   --muted:#d4d8d2;
@@ -87,35 +87,35 @@ html[data-theme="day"] .c3-hero{
   --line-strong:rgba(255,255,255,.43);
   color:#fffdf6;
 }
-html[data-theme="day"] .c3-hero-copy .hero-lead{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy .hero-lead{
   color:#f3f4ef!important;
   text-shadow:0 1px 18px rgba(0,0,0,.35);
 }
-html[data-theme] .c3-hero-copy h1{
+html .c3-hero-copy h1{
   text-shadow:0 2px 28px rgba(0,0,0,.22);
 }
-html[data-theme="day"] .hero-proof span{
+html:not(:has(input[data-theme-toggle]:checked)) .hero-proof span{
   color:#fffaf0!important;
   border-color:rgba(255,255,255,.36)!important;
   background:rgba(2,22,17,.50)!important;
   box-shadow:0 8px 22px rgba(0,0,0,.14);
 }
-html[data-theme="night"] .hero-proof span{
+html:has(input[data-theme-toggle]:checked) .hero-proof span{
   color:#f4ecdf!important;
   border-color:rgba(255,255,255,.28)!important;
   background:rgba(3,15,12,.42)!important;
 }
-html[data-theme="day"] .c3-hero .button-ghost{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero .button-ghost{
   color:#fff!important;
   border-color:rgba(255,255,255,.52)!important;
   background:rgba(6,27,21,.34)!important;
 }
-html[data-theme="day"] .c3-hero .button-ghost:hover{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero .button-ghost:hover{
   background:rgba(6,27,21,.54)!important;
 }
 
 /* Keep intrinsically dark media cards readable when global DAY tokens turn dark. */
-html[data-theme="day"] :is(
+html:not(:has(input[data-theme-toggle]:checked)) :is(
   .product-card,
   .gateway-panel,
   .warmth-hero-stage,
@@ -132,16 +132,16 @@ html[data-theme="day"] :is(
   --line-strong:rgba(255,255,255,.34);
   color:#fffdf6;
 }
-html[data-theme="day"] :is(.product-card,.gateway-panel,.live-partner-card) p{
+html:not(:has(input[data-theme-toggle]:checked)) :is(.product-card,.gateway-panel,.live-partner-card) p{
   color:#e9e5dd!important;
 }
-html[data-theme="day"] .product-meta,
-html[data-theme="day"] .product-footer span,
-html[data-theme="day"] .gateway-panel small{
+html:not(:has(input[data-theme-toggle]:checked)) .product-meta,
+html:not(:has(input[data-theme-toggle]:checked)) .product-footer span,
+html:not(:has(input[data-theme-toggle]:checked)) .gateway-panel small{
   color:#cbc4b8!important;
 }
 
-html[data-theme="day"] :is(
+html:not(:has(input[data-theme-toggle]:checked)) :is(
   .proof-strip div,
   .flavor-story,
   .trust-grid article,
@@ -158,7 +158,7 @@ html[data-theme="day"] :is(
   border-color:rgba(17,67,55,.16)!important;
   box-shadow:0 10px 32px rgba(23,58,47,.05);
 }
-html[data-theme="day"] :is(
+html:not(:has(input[data-theme-toggle]:checked)) :is(
   .proof-strip strong,
   .flavor-story h3,
   .trust-grid h3,
@@ -204,7 +204,7 @@ html[data-theme="day"] :is(
   box-shadow:0 5px 16px rgba(0,0,0,.18);
   transition:transform .22s ease,background .22s ease;
 }
-.theme-toggle[data-active-theme="night"]::before{
+.theme-toggle:has(input:checked)::before{
   transform:translateX(26px);
   background:linear-gradient(135deg,#d8e9ff,#8e9fe8);
 }
@@ -214,12 +214,12 @@ html[data-theme="day"] :is(
   opacity:.55;
   transition:opacity .18s ease,color .18s ease;
 }
-.theme-toggle[data-active-theme="day"] .theme-toggle-day,
-.theme-toggle[data-active-theme="night"] .theme-toggle-night{
+.theme-toggle:not(:has(input:checked)) .theme-toggle-day,
+.theme-toggle:has(input:checked) .theme-toggle-night{
   color:#111;
   opacity:1;
 }
-.theme-toggle:focus-visible{
+.theme-toggle:has(input:focus-visible){
   outline:3px solid color-mix(in srgb,var(--da-focus) 55%,transparent);
   outline-offset:3px;
 }
@@ -285,7 +285,7 @@ html[data-theme="day"] :is(
   .water-layer.water-signature-v11{opacity:.72!important}
   .theme-toggle{width:54px;height:32px}
   .theme-toggle::before{width:24px;height:24px}
-  .theme-toggle[data-active-theme="night"]::before{transform:translateX(24px)}
+  .theme-toggle:has(input:checked)::before{transform:translateX(24px)}
 }
 
 /* Accessibility: stop all decorative animation when motion reduction is requested. */
@@ -377,27 +377,27 @@ html[data-theme="day"] :is(
   background:linear-gradient(135deg,#ffe091,#ffad61)!important;
   outline:none;
 }
-html[data-theme="day"] .mobile-nav[open]::before{
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav[open]::before{
   background:rgba(21,42,34,.28);
 }
-html[data-theme="day"] .mobile-nav-panel{
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel{
   background:rgba(255,251,243,.995)!important;
   border-color:rgba(17,67,55,.17)!important;
   box-shadow:0 28px 80px rgba(26,56,46,.22)!important;
 }
-html[data-theme="day"] .mobile-nav-panel a{
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel a{
   color:#183126!important;
   background:rgba(16,52,42,.035);
   border-color:rgba(17,67,55,.07);
 }
-html[data-theme="day"] .mobile-nav-panel a:hover,
-html[data-theme="day"] .mobile-nav-panel a:focus-visible{
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel a:hover,
+html:not(:has(input[data-theme-toggle]:checked)) .mobile-nav-panel a:focus-visible{
   color:#111!important;
   background:linear-gradient(135deg,#ffd985,#ffad61)!important;
 }
 
 /* DAY must look like DAY: a high-contrast editorial card instead of a dark clone. */
-html[data-theme="day"] .c3-hero-copy{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy{
   position:relative;
   padding:clamp(22px,4vw,44px);
   border:1px solid rgba(17,67,55,.14);
@@ -408,29 +408,29 @@ html[data-theme="day"] .c3-hero-copy{
     linear-gradient(145deg,rgba(255,253,247,.96),rgba(244,240,231,.93));
   box-shadow:0 24px 80px rgba(27,61,49,.13);
 }
-html[data-theme="day"] .c3-hero-copy h1{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy h1{
   color:#102019!important;
   text-shadow:none!important;
 }
-html[data-theme="day"] .c3-hero-copy .eyebrow{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy .eyebrow{
   color:#805200!important;
 }
-html[data-theme="day"] .c3-hero-copy .hero-lead{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy .hero-lead{
   color:#33483f!important;
   text-shadow:none!important;
 }
-html[data-theme="day"] .c3-hero .button-ghost{
+html:not(:has(input[data-theme-toggle]:checked)) .c3-hero .button-ghost{
   color:#173128!important;
   border-color:rgba(17,67,55,.28)!important;
   background:rgba(255,255,255,.72)!important;
 }
-html[data-theme="day"] .hero-proof span{
+html:not(:has(input[data-theme-toggle]:checked)) .hero-proof span{
   color:#173128!important;
   border-color:rgba(17,67,55,.20)!important;
   background:rgba(255,255,255,.72)!important;
   box-shadow:none!important;
 }
-html[data-theme="night"] .c3-hero-copy{
+html:has(input[data-theme-toggle]:checked) .c3-hero-copy{
   color:#fffaf0;
 }
 
@@ -438,18 +438,18 @@ html[data-theme="night"] .c3-hero-copy{
 .theme-toggle{
   touch-action:manipulation;
 }
-.theme-toggle[data-active-theme="day"]{
+.theme-toggle:not(:has(input:checked)){
   background:rgba(255,248,228,.96)!important;
   border-color:rgba(124,91,25,.24)!important;
 }
-.theme-toggle[data-active-theme="night"]{
+.theme-toggle:has(input:checked){
   background:rgba(15,25,43,.96)!important;
   border-color:rgba(166,190,235,.28)!important;
 }
-.theme-toggle[data-active-theme="night"] .theme-toggle-day{
+.theme-toggle:has(input:checked) .theme-toggle-day{
   color:#d7c487;
 }
-.theme-toggle[data-active-theme="night"] .theme-toggle-night{
+.theme-toggle:has(input:checked) .theme-toggle-night{
   color:#0b1020!important;
 }
 
@@ -457,7 +457,7 @@ html[data-theme="night"] .c3-hero-copy{
   .mobile-nav-panel{
     top:82px!important;
   }
-  html[data-theme="day"] .c3-hero-copy{
+  html:not(:has(input[data-theme-toggle]:checked)) .c3-hero-copy{
     padding:22px 18px;
     border-radius:26px;
   }
@@ -470,3 +470,45 @@ html[data-theme="night"] .c3-hero-copy{
     right:10px!important;
   }
 }
+
+/* R09: accessible native switch; no runtime JS or changes to CSP. */
+.mobile-theme-shortcut{display:block;flex:0 0 auto;margin-left:10px}
+@media(max-width:1040px){.mobile-theme-shortcut{margin-left:auto;margin-right:8px}}
+@media(min-width:1041px) and (max-width:1180px){.desktop-nav{gap:12px}}
+.theme-toggle{min-width:44px;min-height:44px;overflow:visible}
+.theme-toggle::before{top:50%;transform:translateY(-50%)}
+.theme-toggle:has(input:checked)::before{transform:translate(24px,-50%)}
+.theme-toggle:has(input:focus-visible){outline:3px solid #08786d;outline-offset:3px}
+/* The certified WATER bundle uses light surfaces; align foregrounds with actual surfaces. */
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 .product-card{
+  --paper:#102019;--paper-soft:#31483e;--muted:#40564b;--line:rgba(17,67,55,.20);--line-strong:rgba(17,67,55,.35);
+  color:#102019!important;background:linear-gradient(145deg,#fffdfa,#e9f2ee)!important;
+}
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 .product-card :is(h3,strong){color:#102019!important}
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 .product-card p{color:#31483e!important}
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 :is(.product-meta,.product-meta span,.product-footer span){color:#40564b!important}
+html body.water-app-parity-v2 :is(.button-primary,.nav-cta){color:#23180f!important;text-shadow:none!important}
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 :is(.eyebrow,.text-link,.path-grid span,.merchant-system article>span,.courier-values span,.proof-strip span,.trust-grid span,.city-grid span,.journey-ribbon span,.onboarding-timeline span){color:#805200!important}
+html body.water-app-parity-v2 .product-photo-v4 figcaption{color:#fff!important;background:#152b27!important;padding:5px 8px;border-radius:6px}
+html body.water-app-parity-v2 .product-photo-v4 figcaption a{color:#fff!important;text-decoration:underline}
+html:has(input[data-theme-toggle]:checked){color-scheme:dark!important;background:#07110f!important}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2{background:radial-gradient(circle at 82% 8%,#173b32,transparent 35%),#07110f!important;color:#fffaf0}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2 :is(.nav-bar,.surface-line,.flavor-story,.experience-door,.path-grid article,.merchant-system article,.courier-values article,.trust-grid article,.trust-item,.city-grid article,.status-timeline article,.status-grid article,.product-card,.restaurant-card,.feature-card,.support-card,.proof-strip div,.prepared-link,.confidence-grid article,.policy-grid article,.onboarding-timeline article,.merchant-steps article,.courier-journey article,.journey-ribbon article){background:#12221f!important;color:#fffaf0!important;border-color:#44605a!important;box-shadow:none!important}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2 :is(.product-card,.gateway-panel,.live-partner-card){--paper:#fffaf0;--paper-soft:#e8dfd0;--muted:#c9c2b7}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2 :is(.product-meta,.product-meta span,.product-footer span,.eyebrow,.text-link,.path-grid span,.merchant-system article>span,.courier-values span,.proof-strip span,.trust-grid span,.city-grid span,.journey-ribbon span,.onboarding-timeline span){color:#f3d9a1!important}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2 .water-layer.water-signature-v11{mix-blend-mode:screen;opacity:.38!important}
+/* Mobile typography: sufficient line spacing and no clipped glyphs. */
+@media(max-width:780px){
+  html body.water-app-parity-v2 :is(.c3-hero-copy h1,.gateway-v3 h1,.gateway-v2-copy h1,.page-hero h1,.restaurant-hero h1){font-size:clamp(2rem,8.7vw,3.8rem)!important;line-height:1.08!important;letter-spacing:-.035em!important;max-width:100%;overflow-wrap:break-word}
+  html body.water-app-parity-v2 :is(main h2,main h3){line-height:1.13;letter-spacing:-.025em;overflow-wrap:break-word}
+  html body.water-app-parity-v2 main h2{font-size:clamp(1.7rem,7.5vw,3.2rem)}
+}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle::before,.theme-toggle-icon{transition:none!important}}
+/* Explicit opaque contrast pairs, including labels on image-backed surfaces. */
+html body.water-app-parity-v2 :is(.button-primary,.nav-cta){background:#f5aa75!important;color:#23180f!important}
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 :is(.flavor-story>span,.status-timeline span){color:#805200!important}
+html body.water-app-parity-v2 .stage-continent span{background:#152b27;color:#fffaf0!important;padding:5px 8px;border-radius:4px}
+html body.water-app-parity-v2 :is(.stage-node small,.gateway-panel small,.restaurant-seal small,.restaurant-monogram small){color:#e8dfd0!important}
+html:has(input[data-theme-toggle]:checked) body.water-app-parity-v2 :is(.button-ghost,.mobile-nav summary){background:#173128!important;color:#fffaf0!important;border-color:#78998f!important}
+
+html:not(:has(input[data-theme-toggle]:checked)) body.water-app-parity-v2 .merchant-steps article>span{color:#805200!important}
